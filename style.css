@@ -1,0 +1,148 @@
+/*
+  style.css — Styling halaman (warna, ukuran, jarak, font, dll)
+*/
+
+/* === Reset default browser === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* === Font & warna dasar === */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* === Container: kotak putih di tengah halaman === */
+.container {
+    max-width: 90%;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+/* === Judul halaman === */
+h1 {
+    margin-bottom: 24px;
+    font-size: 1.6rem;
+    color: #2c3e50;
+}
+
+/* === Tabel === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+}
+
+thead {
+    background-color: oklch(20.5% 0 0);  /* Warna primary */
+    color: #fff;
+}
+
+th, td {
+    padding: 12px 14px;
+    text-align: left;
+}
+
+th {
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tbody tr {
+    border-bottom: 1px solid #e9ecef;
+    transition: background-color 0.15s;
+}
+
+tbody tr:hover {
+    background-color: #f0f6ff;
+}
+
+td {
+    font-size: 0.92rem;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* === Tombol === */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.btn-primary   { background-color: oklch(20.5% 0 0); color: #fff; }  /* Primary — Simpan, Tambah */
+.btn-secondary { background-color: #95a5a6; color: #fff; }  /* Abu  — Kembali */
+.btn-warning   { background-color: #f39c12; color: #fff; }  /* Kuning — Edit */
+.btn-danger    { background-color: #e74c3c; color: #fff; }  /* Merah — Hapus */
+
+/* Tombol kecil (di tabel) — ukuran seragam untuk Edit & Hapus */
+.btn-sm {
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    min-width: 75px;
+    text-align: center;
+}
+
+/* === Form === */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #2c3e50;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dcdfe3;
+    border-radius: 5px;
+    font-size: 0.92rem;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: oklch(20.5% 0 0);
+    box-shadow: 0 0 0 3px oklch(20.5% 0 0 / 0.15);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}

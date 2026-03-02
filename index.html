@@ -1,0 +1,49 @@
+<!--
+  index.html — Halaman utama, menampilkan tabel data mahasiswa.
+  Data diambil dari API oleh JavaScript (app.js), lalu ditampilkan di <tbody>.
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+      <div class="header">
+          <h1>Data Mahasiswa</h1>
+        <a href="form.html" class="btn btn-primary">+ Tambah Mahasiswa</a>
+      </div>
+
+
+        <!-- Tombol tambah → pindah ke form.html -->
+
+        <!-- Tabel data mahasiswa -->
+        <table id="table-mahasiswa">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>NIM</th>
+                    <th>Nama</th>
+                    <th>Jurusan</th>
+                    <th>Angkatan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <!-- Isi tabel diisi oleh JavaScript secara dinamis -->
+            <tbody id="tbody-mahasiswa">
+                <tr>
+                    <td colspan="6" class="text-center">Memuat data...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        loadMahasiswa(); // Muat data saat halaman dibuka
+    </script>
+</body>
+</html>
