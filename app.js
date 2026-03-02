@@ -11,7 +11,6 @@
 const API_URL = "/api/mahasiswa";
 
 
-// ========== Load & Tampilkan Data di Tabel ==========
 async function loadMahasiswa() {
     const tbody = document.getElementById("tbody-mahasiswa");
     if (!tbody) return;
@@ -25,7 +24,6 @@ async function loadMahasiswa() {
             return;
         }
 
-        // Buat baris tabel untuk setiap data mahasiswa
         tbody.innerHTML = data
             .map(
                 (m, i) => `
@@ -49,9 +47,8 @@ async function loadMahasiswa() {
 }
 
 
-// ========== Hapus Data (dengan konfirmasi) ==========
 async function deleteMahasiswa(id) {
-    // confirm() → muncul dialog OK/Cancel
+    
     const yakin = confirm("Apakah Anda yakin ingin menghapus data ini?");
     if (!yakin) return;
 
@@ -59,7 +56,7 @@ async function deleteMahasiswa(id) {
         const res = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
         if (res.ok) {
             alert("Data mahasiswa berhasil dihapus!");
-            loadMahasiswa(); // Reload tabel tanpa refresh halaman
+            loadMahasiswa(); 
         } else {
             alert("Gagal menghapus data.");
         }
@@ -70,15 +67,14 @@ async function deleteMahasiswa(id) {
 }
 
 
-// ========== Load Form (untuk mode Edit) ==========
 async function loadForm() {
-    // Baca parameter "id" dari URL (contoh: form.html?id=1)
+    
     const params = new URLSearchParams(window.location.search);
     const id = params.get("id");
 
-    if (!id) return; // Tidak ada id = mode Tambah, biarkan kosong
+    if (!id) return; 
 
-    // Mode Edit — ubah judul & isi form dengan data dari API
+    
     document.getElementById("form-title").textContent = "Edit Mahasiswa";
 
     try {
@@ -101,14 +97,12 @@ async function loadForm() {
 }
 
 
-// ========== Submit Form (Tambah atau Edit) ==========
 async function submitForm(event) {
-    event.preventDefault(); // Cegah halaman reload
+    event.preventDefault(); 
 
     const params = new URLSearchParams(window.location.search);
     const id = params.get("id");
 
-    // Ambil nilai dari input form
     const body = {
         nim: document.getElementById("nim").value,
         nama: document.getElementById("nama").value,
@@ -117,7 +111,6 @@ async function submitForm(event) {
     };
 
     try {
-        // Jika ada id → PUT (edit), jika tidak → POST (tambah)
         const url = id ? `${API_URL}/${id}` : API_URL;
         const method = id ? "PUT" : "POST";
 
